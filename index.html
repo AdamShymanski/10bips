@@ -542,7 +542,7 @@ h1.pt{font-size:48px}
 <div class="strip hi" id="strip" style="--dl:1.05s" role="group" aria-label="Resolution status now">
 <a class="cell" href="#fig1" style="--c:0"><div class="lab">In the dispute window</div><div class="sv wait" id="sv-inwin"><span id="s-inwin"></span><small>proposals</small></div><span class="ul"></span></a>
 <a class="cell" id="s-lastcell" href="#tbl1" data-last="" style="--c:1"><div class="lab">Last dispute</div><div class="sv wait" id="sv-last"><span id="s-last"></span><small>ago</small></div><span class="ul"></span></a>
-<a class="cell" href="#hash" style="--c:2"><div class="lab">Forecast hash</div><div class="sv"><span id="s-hash">from 19 Oct</span></div><span class="ul"></span></a>
+<a class="cell" href="#hash" style="--c:2"><div class="lab">Forecast hash</div><div class="sv"><span id="s-hash">soon</span></div><span class="ul"></span></a>
 </div>
 <p class="sr" id="s-live" aria-live="polite"></p>
 </div></div>
@@ -579,7 +579,7 @@ h1.pt{font-size:48px}
 <p class="empty" id="tmsg" hidden></p>
 </div>
 <div class="rl bot"></div>
-<p class="cap t1cap flagable" id="t1cap"><em>Table 1.</em> Proposals, disputes and settlements in the last 6 h.<span id="t1feed"> From October, each row carries its resolution risk.</span></p>
+<p class="cap t1cap flagable" id="t1cap"><em>Table 1.</em> Proposals, disputes and settlements in the last 6 h.<span id="t1feed"> Soon, each row will carry its resolution risk.</span></p>
 </div>
 <div class="f1 rv" id="fig1">
 <div class="figbox">
@@ -655,8 +655,8 @@ h1.pt{font-size:48px}
 <ol class="chk">
 <li><span class="i">1</span><span><em>Out of time.</em> The model is trained on older proposals and tested only on newer ones it has never seen, the way it is used live.</span></li>
 <li><span class="i">2</span><span><em>On the rare cases.</em> Disputes are rare, so a model that always answers "unlikely" looks accurate and is useless. We judge it by how many real disputes fall among the proposals it ranks as riskiest.</span></li>
-<li><span class="i">3</span><span><em>Frozen daily.</em> Each day's forecasts are written to a file, and its SHA-256 hash is published when the day closes, so no forecast can be changed afterwards.</span></li>
-<li><span class="i">4</span><span><em>Misses included.</em> Every dispute is compared with the number published before it, and misses are published in the same format as hits.</span></li>
+<li><span class="i">3</span><span><em>Frozen daily.</em> Each day's forecasts are written to a file and sealed with its SHA-256 hash when the day closes. The hashes will be published, so no forecast can be changed afterwards.</span></li>
+<li><span class="i">4</span><span><em>Misses included.</em> Every dispute will be compared with the number published before it, and misses will be published in the same format as hits.</span></li>
 </ol>
 <h3 class="h3">Limits</h3>
 <ol class="chk">
@@ -672,7 +672,7 @@ h1.pt{font-size:48px}
 <li id="ref5">[5] Polymarket documentation. Resolution. docs.polymarket.com/concepts/resolution.</li>
 <li id="ref6">[6] UMA (2025). Managed Proposers Update. blog.uma.xyz/articles/managed-proposers-update.</li>
 </ol>
-<div class="hash" id="hash"><span class="lab">Latest forecast hash</span><span class="hv" id="hashv">The first forecast hash is published on 19 Oct.</span></div>
+<div class="hash" id="hash"><span class="lab">Latest forecast hash</span><span class="hv" id="hashv">The first forecast hash is published soon.</span></div>
 <p class="close">Full model notes on request: <a href="mailto:contact@10bips.com?subject=Model%20notes">contact@10bips.com</a></p>
 </div>
 <div class="pop" id="pop" role="tooltip"></div>
@@ -705,8 +705,8 @@ var CONFIG = {
   streamUrl: '',       // Option B: a public JSON file {"requests": [...]} with the subgraph's fields; empty = the page queries the subgraph
   hashFileUrl: '',     // a public text file, one line per day: YYYY-MM-DD <sha256>
   hashHistoryUrl: '',  // that file's commit history, for "verify"
-  FEED_MONTH: 'October',
-  HASH_DATE: '19 Oct',
+  FEED_MONTH: '',
+  HASH_DATE: '',
   windowHours: 6,
   pollSeconds: 30
 };
@@ -1548,7 +1548,7 @@ function second() {
 
 /* ================= boot ================= */
 splitStmt();
-if (!CONFIG.FEED_MONTH) E.feed.remove(); else E.feed.textContent = ' From ' + CONFIG.FEED_MONTH + ', each row carries its resolution risk.';
+E.feed.textContent = CONFIG.FEED_MONTH ? ' From ' + CONFIG.FEED_MONTH + ', each row carries its resolution risk.' : ' Soon, each row will carry its resolution risk.';
 syncPin(); listen(mqPin, syncPin);
 reveal(); sizeAll(); loadHash();
 if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { requestAnimationFrame(function () { start(); sizeAll(); lines(); lockSize(); }); });
